@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GlobalCV Pro – Free international CV builder and ATS checker</title>
+<meta name="description" content="Free CV builder and ATS checker. Upload a PDF or Word CV, edit it, get an estimated ATS score, match it to a job ad, write a cover letter and download PDF or DOCX. Templates for GCC, UK, Canada, Australia and the US.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--soft:#f3f4fb;--ink:#16213e;--mute:#586081;--navy:#1c2a63;--pur:#6d4fd8;--line:#dfe2ee;--btn:#1c2a63;--btnink:#fff;--ok:#1a8a5a;--bad:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1222;--card:#161b30;--soft:#1d2440;--ink:#e8ebf7;--mute:#9aa3c7;--navy:#9fb0ff;--pur:#a58cff;--line:#2b3357;--btn:#8fa2ff;--btnink:#0e1222;--ok:#4cd39b;--bad:#ff8a7a}}
+:root[data-theme="dark"]{--bg:#0e1222;--card:#161b30;--soft:#1d2440;--ink:#e8ebf7;--mute:#9aa3c7;--navy:#9fb0ff;--pur:#a58cff;--line:#2b3357;--btn:#8fa2ff;--btnink:#0e1222;--ok:#4cd39b;--bad:#ff8a7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+header.top{display:flex;align-items:center;gap:20px;padding:12px 24px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.logo{font-weight:800;font-size:18px;color:var(--navy);white-space:nowrap}.logo b{color:var(--pur)}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{padding:7px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--soft)}nav a[aria-current=page]{background:var(--soft);color:var(--pur)}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 70px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;color:var(--navy)}h2{margin:0 0 8px;font-size:20px;color:var(--navy)}h3{margin:0 0 6px;font-size:16px}
+.hero{padding:36px 0 26px;max-width:760px}.hero p{font-size:17px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card[data-go],.card[data-act]{cursor:pointer}.card[data-go]:hover{border-color:var(--pur)}
+.card p{margin:0;color:var(--mute);font-size:14px}
+button,select{font:inherit;font-weight:700;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:9px 15px;cursor:pointer}
+button.pri{background:var(--btn);color:var(--btnink);border-color:var(--btn)}button:disabled{opacity:.6}
+.aib{display:none}body.ai .aib{display:inline-block}body.ai .noai{display:none}
+button.aib{border-color:var(--pur);color:var(--pur)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--pur);outline-offset:1px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}.two{grid-template-columns:1fr}header.top{flex-wrap:wrap;gap:6px}}
+.drop{border:2px dashed var(--pur);border-radius:14px;padding:40px 20px;text-align:center;background:var(--soft)}
+.note{background:var(--soft);border-left:4px solid var(--pur);border-radius:8px;padding:11px 14px;color:var(--mute);font-size:14px;margin:14px 0}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--pur));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:54px;font-weight:800;color:var(--navy);line-height:1}.big small{font-size:18px;color:var(--mute)}
+.chips span{display:inline-block;margin:3px 4px 3px 0;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--soft)}
+.chips .g{color:var(--ok)}.chips .m{color:var(--bad)}
+ul.l{margin:6px 0;padding-left:20px}ul.l li{margin:3px 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:2px 12px 12px;margin-bottom:12px}.rm{float:right;margin-top:8px;padding:3px 9px;font-size:12px}
+.tp.sel{border-color:var(--pur);box-shadow:0 0 0 2px var(--pur) inset}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}#toast.on{opacity:1}
+.paper{overflow-x:auto}
+.cv{background:#fff;color:#111;max-width:794px;min-height:900px;margin:0 auto;padding:36px 40px;font:13px/1.5 Arial,Helvetica,sans-serif;box-shadow:0 2px 18px rgba(20,30,60,.2)}
+.cv h1,.cv h2,.cv p,.cv ul{margin:0}.cv h1{font-size:26px}.cv h2{font-size:13.5px;margin:16px 0 6px;font-weight:700}.cv ul{padding-left:18px}.cv li{margin:2px 0}
+.cv .tt{font-size:15px;color:#333}.cv .ct{font-size:12px;color:#444;margin-top:3px}.cv .jh{display:flex;justify-content:space-between;gap:10px;margin-top:8px}.cv .jh i{font-style:normal;color:#555;white-space:nowrap}.cv .jo{color:#444}
+.t-ats h2{border-bottom:1px solid #111;padding-bottom:2px}
+.t-mod h1,.t-mod .tt,.t-mod .ct{background:#1c2a63;color:#fff;margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}.t-mod h1{margin-top:-36px;padding-top:30px}.t-mod .ct{padding-bottom:16px;margin-top:0}.t-mod h2{color:#6d4fd8;margin-top:18px}
+.t-eng{font-family:Calibri,Arial,sans-serif}.t-eng h2{border-left:4px solid #1c2a63;padding-left:8px}
+.t-exe{font-family:Georgia,serif;text-align:left}.t-exe h1{font-size:32px;color:#1c2a63}.t-exe h2{color:#1c2a63;border-top:2px solid #1c2a63;padding-top:5px}
+.t-min{font-weight:300}.t-min h1{font-weight:300;font-size:30px}.t-min h2{color:#666;font-weight:700;font-size:12px;letter-spacing:.06em;margin-top:20px}
+.t-gcc h2{background:#e8ebf5;color:#1c2a63;padding:3px 8px}
+@media(max-width:560px){.cv{padding:24px 18px}.t-mod h1,.t-mod .tt,.t-mod .ct{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}.t-mod h1{margin-top:-24px;padding-top:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">Global<b>CV</b> Pro</div><nav id="nav"></nav></header>
+<main id="app"></main><footer style="text-align:center;padding:24px;font-size:14px"><a href="/how-to-write-a-cv.html">How to write a CV</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></footer><div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D={region:"intl",tpl:"ats",pd:false,p:{name:"",title:"",email:"",phone:"",location:"",link:"",nat:"",dob:"",extra:""},summary:"",exp:[{role:"",org:"",dates:"",desc:""}],edu:[{role:"",org:"",dates:""}],skills:"",certs:"",jd:"",co:{role:"",company:"",mgr:""},letter:"",base:null};
+let S=JSON.parse(JSON.stringify(D));
+try{const r=JSON.parse(localStorage.getItem("gcv")||"null");if(r&&r.p)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem("gcv",JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
+const R={gcc:["Saudi Arabia / GCC","Employers often expect extra details such as nationality, visa status and notice period, and some still ask for a photo. Add only what you are comfortable sharing; none of it is required.","gcc"],
+uae:["UAE / Qatar","Nationality and visa status are commonly listed. Two pages is normal. Photos are optional and many recruiters do not need them.","gcc"],
+uk:["United Kingdom / Europe","Usually two pages. No photo, age or marital status. Some European employers prefer a Europass-style layout.","min"],
+ca:["Canada","One to two pages. No photo, date of birth or personal details. Lead with measurable results.","ats"],
+au:["Australia","Two to three pages is acceptable. No photo or date of birth. Add referees only if asked.","ats"],
+us:["United States","Often called a résumé. One page for most people. No photo or personal details.","ats"],
+intl:["General international","A clean single-column CV works almost everywhere.","ats"]};
+const T={ats:["International ATS Standard","Plain single column. The safest choice for online applications."],mod:["Modern Professional","Navy header band, purple headings. Still single column."],eng:["Engineering Professional","Technical skills first, then experience."],exe:["Executive CV","Serif type and strong summary for senior roles."],min:["Minimalist Professional","Light, airy and understated."],gcc:["GCC Engineering CV","Technical skills first. Can show optional personal details."]};
+const lines=x=>String(x||"").split("\n").map(l=>l.replace(/^[-•*\s]+/,"").trim()).filter(Boolean);
+const skl=()=>S.skills.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+function model(){const p=S.p,t=S.tpl,m=[["n",p.name||"Your name"]];if(p.title)m.push(["t",p.title]);
+ const ct=[p.email,p.phone,p.location,p.link].filter(Boolean).join(" | ");if(ct)m.push(["c",ct]);
+ if(S.pd){const x=[["Nationality",p.nat],["Date of birth",p.dob],["Other",p.extra]].filter(a=>a[1]).map(a=>a[0]+": "+a[1]).join(" | ");if(x)m.push(["c",x])}
+ const sec=(h,a)=>a.length?[["h",h],...a]:[];
+ const jobs=(a,ex)=>a.filter(j=>j.role||j.org).flatMap(j=>[["j",j.role,j.dates],...(j.org?[["o",j.org]]:[]),...(ex?lines(j.desc).map(l=>["b",l]):[])]);
+ const tech=t==="eng"||t==="gcc",sk=skl();
+ const A=sec("Professional summary",S.summary.trim()?[["p",S.summary.trim()]]:[]),B=sec("Experience",jobs(S.exp,1)),C=sec("Education",jobs(S.edu,0)),K=sec(tech?"Technical skills":"Skills",sk.length?[["p",sk.join(", ")]]:[]),F=sec("Certifications",lines(S.certs).map(l=>["b",l]));
+ return m.concat(...(tech?[A,K,B,C,F]:[A,B,C,K,F]))}
+function html(){let o="",u=false;for(const [k,a,b] of model()){if(k!=="b"&&u){o+="</ul>";u=false}
+ if(k==="b"){if(!u){o+="<ul>";u=true}o+=`<li>${E(a)}</li>`}
+ else o+=({n:`<h1>${E(a)}</h1>`,t:`<div class=tt>${E(a)}</div>`,c:`<div class=ct>${E(a)}</div>`,h:`<h2>${E(a)}</h2>`,p:`<p>${E(a)}</p>`,j:`<div class=jh><b>${E(a)}</b><i>${E(b)}</i></div>`,o:`<div class=jo>${E(a)}</div>`})[k]||""}
+ return o+(u?"</ul>":"")}
+const cvText=()=>model().map(x=>x.slice(1).filter(Boolean).join(" ")).join("\n");
+const preview=()=>`<div class=paper><div id=cv class="cv t-${S.tpl}">${html()}</div></div>`;
+/* analysis */
+const STOP=new Set("the and for with that this will you your are our from have has not but all can who their they them its use using able including such other more also work working team ability strong skills experience years year required preferred plus must may well new etc job role roles responsibilities requirements looking join company candidate position apply good excellent knowledge understanding".split(" "));
+function kws(t){const c={};(t.toLowerCase().match(/[a-z][a-z+#.\-]{2,}/g)||[]).forEach(w=>{w=w.replace(/[.\-]+$/,"");if(w.length>2&&!STOP.has(w))c[w]=(c[w]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,25).map(x=>x[0])}
+function match(){const k=kws(S.jd),t=cvText().toLowerCase(),h=k.filter(x=>t.includes(x)),m=k.filter(x=>!t.includes(x));
+ return{k,h,m,pct:k.length?Math.round(100*h.length/k.length):0,yrs:(S.jd.match(/[^.\n]*\d+\+?\s*(?:years|yrs)[^.\n]*/gi)||[]).map(s=>s.trim()).slice(0,4)}}
+function scan(){const w=cvText().split(/\s+/).filter(Boolean).length,p=S.p,I=[],Tp=[];let s=0;
+ const chk=(ok,pts,i,t)=>{if(ok)s+=pts;else{I.push(i);Tp.push(t)}};
+ const ex=S.exp.filter(j=>j.role||j.org),bl=ex.flatMap(j=>lines(j.desc));
+ chk(p.name.trim(),5,"Name is missing","Add your full name at the top.");
+ chk(/@/.test(p.email),5,"No email address","Add a professional email address.");
+ chk(p.phone.trim(),5,"No phone number","Add a phone number with the country code.");
+ chk(S.summary.trim().split(/\s+/).length>=25,5,"Summary missing or too short","Write a summary of about 30–60 words.");
+ chk(ex.length,10,"No work experience section","Add at least one role with title, company and dates.");
+ chk(S.edu.some(e=>e.role||e.org),5,"No education section","Add your highest qualification.");
+ chk(skl().length>=5,5,"Fewer than 5 skills listed","List 8–15 relevant skills.");
+ chk(ex.length&&ex.every(j=>/\d{4}/.test(j.dates||"")),10,"Some roles have no clear dates","Use date ranges like “Mar 2021 – Present”.");
+ chk(bl.length>=3&&bl.length>=ex.length*2,10,"Few bullet points under experience","Use three to five bullets per recent role.");
+ chk(bl.filter(l=>/\d/.test(l)).length>=2,10,"Few measurable results","Add real numbers where you have them: team size, budget, percentages.");
+ chk(bl.length&&!bl.some(l=>l.split(/\s+/).length>30),5,"Some bullets are very long","Keep bullets under about 25 words.");
+ chk(w>=250&&w<=900,10,"Length is "+w+" words","Aim for roughly 350–700 words.");
+ let km=null;if(S.jd.trim()){km=match();chk(km.pct>=60,15,"Low match with the job ad ("+km.pct+"%)","Add missing keywords only where they are true for you.")}else{s+=7;Tp.push("Paste a job ad on the Job Match page to include keyword matching.")}
+ return{score:Math.min(100,s),I,T:Tp,km,w}}
+function letter(){const p=S.p,c=S.co,sk=skl().slice(0,5).join(", ");
+ return `${p.name||"[Your name]"}\n${[p.email,p.phone,p.location].filter(Boolean).join(" | ")}\n\nDear ${c.mgr||"Hiring Manager"},\n\nI am writing to apply for the ${c.role||"[role]"} position at ${c.company||"[company]"}. ${S.summary.trim()||"[Add one or two sentences about your background.]"}\n\n${sk?"My key strengths include "+sk+". ":""}I would welcome the chance to discuss how my experience can support ${c.company||"your team"}.\n\nThank you for your time and consideration.\n\nYours sincerely,\n${p.name||"[Your name]"}`}
+/* parsing uploads */
+async function readFile(f){const n=f.name.toLowerCase(),b=await f.arrayBuffer();
+ if(n.endsWith(".docx"))return(await mammoth.extractRawText({arrayBuffer:b})).value;
+ if(n.endsWith(".pdf")){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const d=await pdfjsLib.getDocument({data:b}).promise;let t="";
+  for(let i=1;i<=d.numPages;i++){const c=await(await d.getPage(i)).getTextContent();let y=null;for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>2)t+="\n";t+=it.str+" ";y=it.transform[5]}t+="\n\n"}return t}
+ throw new Error("Please choose a PDF or DOCX file.")}
+function parse(t){const L=t.split(/\r?\n/).map(s=>s.replace(/\s+/g," ").trim()),nz=L.filter(Boolean);
+ const H={summary:/^(professional\s+)?(summary|profile|objective|about me)$/i,exp:/^(work\s+|professional\s+)?(experience|employment( history)?|work history)$/i,edu:/^(education|qualifications|academic.*)$/i,skills:/^(technical\s+|key\s+|core\s+)?(skills|competencies)$/i,certs:/^(certifications?|licen[cs]es|training|courses)$/i};
+ const sec={head:[]};let cur="head";for(const l of L){const k=Object.keys(H).find(k=>H[k].test(l.replace(/[:\s]+$/,"")));if(k){cur=k;sec[k]=sec[k]||[];continue}(sec[cur]=sec[cur]||[]).push(l)}
+ const DR=/((?:19|20)\d\d)\s*(?:-|–|—|to)\s*((?:19|20)\d\d|present|current|now)/i;
+ const blocks=a=>(a||[]).join("\n").split(/\n\s*\n/).map(b=>b.split("\n").filter(Boolean)).filter(b=>b.length);
+ const items=(a,ex)=>blocks(a).map(b=>{const di=b.findIndex(l=>DR.test(l)),dm=di>=0?b[di].match(DR):null,r=b.filter((_,i)=>i!==di);return{role:r[0]||"",org:ex?(r[1]&&r[1].length<70?r[1]:""):(r[1]||""),dates:dm?dm[0]:"",desc:ex?r.slice(r[1]&&r[1].length<70?2:1).join("\n"):""}});
+ const p=S.p;p.email=(t.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[""])[0];p.phone=(t.match(/\+?\d[\d\s().-]{7,}\d/)||[""])[0].trim();
+ const head=sec.head.filter(Boolean);p.name=(head.find(l=>!/@|\d{4}/.test(l))||"").slice(0,60);p.title=(head.filter(l=>l!==p.name&&!/@|\d{5}/.test(l))[0]||"").slice(0,80);
+ S.summary=(sec.summary||[]).join(" ").trim();const ex=items(sec.exp,1),ed=items(sec.edu,0);S.exp=ex.length?ex:D.exp;S.edu=ed.length?ed:D.edu;
+ S.skills=(sec.skills||[]).join(", ").replace(/[•·|]/g,",").replace(/\s*,[\s,]*/g,", ").replace(/^, |, $/g,"");S.certs=(sec.certs||[]).filter(Boolean).join("\n");
+ S.base=scan().score;save()}
+/* AI (only when the viewer's Claude connection is available) and downloads */
+let AI=null,DL=null;
+try{claude.use("sample").then(s=>{if(s){AI=s;document.body.classList.add("ai")}}).catch(()=>{});claude.use("downloads").then(d=>{DL=d;if(location.hash==="#download")go()}).catch(()=>{})}catch(e){}
+async function ask(inst,text,btn){btn.disabled=true;const o=btn.textContent;btn.textContent="Working…";
+ try{const r=await AI("You are a careful CV editor. Never invent qualifications, employers, job titles, dates, numbers or achievements. If information is missing, leave a [placeholder] instead. "+inst+"\n\nReturn only the revised text, with no commentary.\n\n"+text);return r.text.trim()}
+ catch(e){toast(e&&e.message?e.message:"AI is not available right now");return null}finally{btn.disabled=false;btn.textContent=o}}
+async function save2(name,data){if(DL){try{await DL.save({filename:name,data});toast("Saved "+name)}catch(e){toast(e&&e.message?e.message:"Download was cancelled")}return}
+ const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Saved "+name)}
+function mkPdf(){const d=new jspdf.jsPDF({unit:"pt",format:"a4"}),W=d.internal.pageSize.getWidth()-100;let y=56;
+ const w=(t,sz,b,gap)=>{d.setFont("helvetica",b?"bold":"normal");d.setFontSize(sz);for(const l of d.splitTextToSize(t,W)){if(y>790){d.addPage();y=56}d.text(l,50,y);y+=sz*1.4}y+=gap||0};
+ for(const [k,a,b] of model()){if(k==="n")w(a,22,1,2);else if(k==="t")w(a,13,0);else if(k==="c")w(a,10,0,2);else if(k==="h"){y+=8;w(a,12,1,2)}else if(k==="j")w(a+(b?"  |  "+b:""),10.5,1);else if(k==="o")w(a,10.5,0);else if(k==="b")w("•  "+a,10.5,0);else w(a,10.5,0,4)}
+ return d.output("arraybuffer")}
+function mkDocx(items){const{Document,Packer,Paragraph,TextRun,HeadingLevel}=docx,P=items.map(([k,a,b])=>
+ k==="n"?new Paragraph({children:[new TextRun({text:a,bold:true,size:36})]}):
+ k==="h"?new Paragraph({heading:HeadingLevel.HEADING_2,spacing:{before:240},children:[new TextRun({text:a,bold:true,size:24})]}):
+ k==="b"?new Paragraph({text:a,bullet:{level:0}}):
+ k==="j"?new Paragraph({spacing:{before:100},children:[new TextRun({text:a,bold:true}),new TextRun({text:b?"  |  "+b:""})]}):
+ k==="o"?new Paragraph({children:[new TextRun({text:a,italics:true})]}):new Paragraph({text:a}));
+ return Packer.toBlob(new Document({sections:[{children:P}]}))}
+/* pages */
+const NAV=[["home","Home"],["upload","Upload CV"],["builder","CV Builder"],["ats","ATS Scanner"],["match","Job Match"],["letter","Cover Letter"],["templates","Templates"],["download","Download"]];
+const bar=(v)=>`<div class=bar><i data-w="${v}"></i></div>`;
+const chips=(a,c)=>a.length?`<div class=chips>${a.map(x=>`<span class=${c}>${E(x)}</span>`).join("")}</div>`:"<p class=note>None.</p>";
+const ul=a=>a.length?`<ul class=l>${a.map(x=>`<li>${E(x)}</li>`).join("")}</ul>`:"";
+const DISC=`<p class=note><b>Estimate only.</b> This score is our own rule-based estimate of how readable and complete your CV is. It is not a score from any employer’s real ATS, and it cannot guarantee that you will be shortlisted or hired.</p>`;
+function lst(k){const f=k==="exp"?[["role","Job title"],["org","Company"],["dates","Dates"]]:[["role","Degree or course"],["org","School"],["dates","Dates"]];
+ return S[k].map((it,i)=>`<div class=item><button class=rm data-act=rm data-k=${k} data-i=${i}>Remove</button>`+f.map(([x,l])=>`<label>${l}</label><input data-l=${k} data-i=${i} data-f=${x} value="${E(it[x])}">`).join("")+(k==="exp"?`<label>What you did (one line per bullet)</label><textarea rows=4 data-l=exp data-i=${i} data-f=desc>${E(it.desc)}</textarea><button class=aib data-act=ai data-w=bul data-i=${i}>Rewrite as achievements</button>`:"")+`</div>`).join("")}
+const pages={
+home:()=>`<section class=hero><h1>A free CV builder for international job markets.</h1><p>Upload your CV or start fresh, check how ATS-friendly it is, match it to a job ad and download a clean PDF or Word file. No account, no payment, and your CV is processed in your browser.</p><p><button class=pri data-go=upload>Upload my CV</button> <button data-go=builder>Start from scratch</button></p></section>
+<div class=grid>${[["Upload and extract","Read text from a PDF or DOCX, then correct every field.","upload"],["ATS scanner","Estimated 0–100 score with issues and fixes.","ats"],["Job match","Compare your CV with a pasted job ad.","match"],["Six templates","Clean, single-column layouts for recruiters.","templates"],["Cover letters","Fill-in letter built only from your details.","letter"],["PDF and Word export","Real text files that ATS software can read.","download"]].map(c=>`<div class=card data-go=${c[2]}><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")}</div>
+<p class=note><b>What is and isn’t automatic.</b> Scanning, matching and templates run locally with simple rules. The “improve with Claude” buttons appear only when your Claude connection is available; they never invent facts, and you should review every change.</p>
+<h2>Regional CV conventions</h2><div class=grid>${Object.values(R).map(r=>`<div class=card><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("")}</div>`,
+upload:()=>`<h1>Upload your CV</h1><div class=drop><p><b>Choose a PDF or DOCX file</b></p><input type=file id=file accept=".pdf,.docx" aria-label="CV file"><p id=ust class=note style="display:none"></p></div><p class=note>The file is read inside your browser and is not uploaded anywhere. Scanned PDFs (images of text) can’t be read. Extraction is approximate, so check every field in the builder.</p>`,
+builder:()=>{const r=R[S.region];return `<h1>CV Builder</h1><div class=split><div>
+<div class=two><div><label for=reg>Target market</label><select id=reg>${Object.entries(R).map(([k,v])=>`<option value=${k} ${k===S.region?"selected":""}>${v[0]}</option>`).join("")}</select></div><div><label for=tpl>Template</label><select id=tpl>${Object.entries(T).map(([k,v])=>`<option value=${k} ${k===S.tpl?"selected":""}>${v[0]}</option>`).join("")}</select></div></div>
+<p class=note id=rn>${r[1]}</p>
+<h2>About you</h2><label>Full name</label><input data-p=name value="${E(S.p.name)}"><label>Job title</label><input data-p=title value="${E(S.p.title)}">
+<div class=two><div><label>Email</label><input data-p=email value="${E(S.p.email)}"></div><div><label>Phone</label><input data-p=phone value="${E(S.p.phone)}"></div><div><label>City, country</label><input data-p=location value="${E(S.p.location)}"></div><div><label>Website or LinkedIn</label><input data-p=link value="${E(S.p.link)}"></div></div>
+<label><input type=checkbox id=pd style="width:auto" ${S.pd?"checked":""}> Show optional personal details (only if the employer expects them)</label>
+<div class=two><div><label>Nationality</label><input data-p=nat value="${E(S.p.nat)}"></div><div><label>Date of birth</label><input data-p=dob value="${E(S.p.dob)}"></div></div><label>Other (visa status, notice period…)</label><input data-p=extra value="${E(S.p.extra)}">
+<label>Professional summary</label><textarea rows=4 data-s=summary>${E(S.summary)}</textarea><button class=aib data-act=ai data-w=sum>Improve summary</button> <button class=aib data-act=ai data-w=tail>Tailor to job ad</button>
+<h2 style="margin-top:18px">Experience</h2><div id=exp>${lst("exp")}</div><button data-act=add data-k=exp>Add job</button>
+<h2 style="margin-top:18px">Education</h2><div id=edu>${lst("edu")}</div><button data-act=add data-k=edu>Add education</button>
+<label>Skills (comma separated)</label><textarea rows=3 data-s=skills>${E(S.skills)}</textarea><label>Certifications (one per line)</label><textarea rows=3 data-s=certs>${E(S.certs)}</textarea>
+<p><button data-act=clear>Clear everything</button></p></div><div>${preview()}</div></div>`},
+ats:()=>{const r=scan();if(S.base==null){S.base=r.score;save()}return `<h1>ATS Scanner</h1>${DISC}<div class=grid>
+<div class=card><div class=big>${r.score}<small>/100</small></div>${bar(r.score)}<p>Overall estimated compatibility</p></div>
+<div class=card><div class=big>${r.km?r.km.pct:"–"}<small>${r.km?"%":""}</small></div>${bar(r.km?r.km.pct:0)}<p>${r.km?"Keyword match with your job ad":"Paste a job ad to see keyword match"}</p></div>
+<div class=card><h3>Before and after</h3><p>Before: <b>${S.base}</b> → Now: <b>${r.score}</b> ${r.score>S.base?"(+"+(r.score-S.base)+")":""}</p>${bar(S.base)}<div style="height:6px"></div>${bar(r.score)}</div></div>
+<div class=split style="grid-template-columns:1fr 1fr"><div class=card><h3>Formatting and content issues</h3>${r.I.length?ul(r.I):"<p>No issues found by our checks.</p>"}<h3 style="margin-top:12px">Missing keywords</h3>${r.km?chips(r.km.m,"m"):"<p>Needs a job ad.</p>"}</div><div class=card><h3>Suggestions</h3>${ul(r.T)}<p class=note>All six templates use one column, standard headings and plain text, which ATS software reads best.</p></div></div>
+<label>Job ad (optional, improves the score)</label><textarea rows=5 data-s=jd>${E(S.jd)}</textarea><p><button class=pri data-act=rescan>Scan again</button></p>`},
+match:()=>{const m=S.jd.trim()?match():null;return `<h1>Job Description Matcher</h1><label>Paste the job advertisement</label><textarea rows=8 data-s=jd>${E(S.jd)}</textarea><p><button class=pri data-act=rescan>Analyze match</button></p>`+(m?`<div class=grid><div class=card><div class=big>${m.pct}<small>%</small></div>${bar(m.pct)}<p>Estimated keyword match</p></div></div>
+<div class=split style="grid-template-columns:1fr 1fr"><div class=card><h3>Keywords you already cover</h3>${chips(m.h,"g")}</div><div class=card><h3>Missing keywords</h3>${chips(m.m,"m")}</div></div>
+<div class=card style="margin-top:14px"><h3>Experience requirements to check</h3>${m.yrs.length?ul(m.yrs)+"<p>Compare these with your own dates; we can’t verify them for you.</p>":"<p>No “years of experience” phrases found.</p>"}<h3 style="margin-top:12px">Suggested improvements</h3>${ul(["Mirror the ad’s wording for skills you genuinely have.","Put your most relevant experience first in each role.",m.m.length?"Missing terms are only worth adding if they are true for you.":"Good coverage. Focus on measurable results."])}</div>${DISC}`:`<p class=note>Paste a job ad to see matching skills, missing keywords and an estimated match percentage.</p>`)},
+letter:()=>{if(!S.letter)S.letter=letter();return `<h1>Cover Letter</h1><div class=two><div><label>Job title</label><input data-c=role value="${E(S.co.role)}"></div><div><label>Company</label><input data-c=company value="${E(S.co.company)}"></div></div><label>Hiring manager (optional)</label><input data-c=mgr value="${E(S.co.mgr)}">
+<p><button data-act=fill>Fill from my CV</button> <button class=aib data-act=ai data-w=letter>Write with Claude</button></p><label>Letter (edit freely)</label><textarea rows=16 data-s=letter>${E(S.letter)}</textarea><p class=note>The template only uses details you entered and leaves [placeholders] where something is missing.<span class=noai> AI drafting appears when your Claude connection is available.</span></p><p><button class=pri data-act=dl data-w=ldocx>Download .docx</button> <button data-act=copy data-w=letter>Copy text</button></p>`},
+templates:()=>`<h1>CV Templates</h1><div class=grid>${Object.entries(T).map(([k,v])=>`<div class="card tp ${k===S.tpl?"sel":""}" data-act=tpl data-w=${k}><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join("")}</div>${preview()}`,
+download:()=>`<h1>Download Center</h1><div class=grid>${[["PDF","Text-based A4 PDF that ATS software can read.","pdf"],["Word (.docx)","Editable Word document.","docx"],["Plain text","Paste into online application forms.","txt"]].map(c=>`<div class=card><h3>${c[0]}</h3><p>${c[1]}</p><p><button class=pri data-act=dl data-w=${c[2]}>Download</button></p></div>`).join("")}</div>
+<p><button data-act=copy data-w=cv>Copy CV as text</button></p><p class=note>Exports use your current template’s content in a simple single-column format, so they stay readable for recruiters and ATS. Colours and fonts of the on-screen template aren’t carried into the files.</p>`};
+function go(){let k=(location.hash||"#home").slice(1);if(!pages[k])k="home";$("#nav").innerHTML=NAV.map(([h,l])=>`<a href="#${h}" ${h===k?'aria-current="page"':""}>${l}</a>`).join("");$("#app").innerHTML=pages[k]();scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("[data-w]").forEach(e=>{if(e.tagName==="I")e.style.width=e.dataset.w+"%"})))}
+const upd=()=>{const c=$("#cv");if(c){c.className="cv t-"+S.tpl;c.innerHTML=html()}save()};
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.p)S.p[d.p]=t.value;else if(d.s)S[d.s]=t.value;else if(d.c)S.co[d.c]=t.value;else if(d.l)S[d.l][+d.i][d.f]=t.value;else return;upd()});
+document.addEventListener("change",async e=>{const t=e.target;
+ if(t.id==="reg"){S.region=t.value;S.tpl=R[t.value][2];S.pd=R[t.value][2]==="gcc";save();go()}
+ else if(t.id==="tpl"){S.tpl=t.value;upd()}else if(t.id==="pd"){S.pd=t.checked;upd()}
+ else if(t.id==="file"&&t.files[0]){const st=$("#ust");st.style.display="block";st.textContent="Reading file…";try{const tx=await readFile(t.files[0]);if(tx.trim().length<40)throw new Error("No readable text found. Scanned PDFs are not supported.");parse(tx);toast("CV extracted. Please review each field.");location.hash="#builder"}catch(er){st.textContent=er.message||"Could not read this file."}}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-go],[data-act]");if(!b)return;const d=b.dataset;
+ if(d.go){location.hash="#"+d.go;return}
+ if(d.act==="add"){S[d.k].push({role:"",org:"",dates:"",desc:""});save();$("#"+d.k).innerHTML=lst(d.k)}
+ else if(d.act==="rm"){S[d.k].splice(+d.i,1);if(!S[d.k].length)S[d.k].push({role:"",org:"",dates:"",desc:""});save();$("#"+d.k).innerHTML=lst(d.k);upd()}
+ else if(d.act==="clear"){if(b.dataset.arm){const k={tpl:S.tpl,region:S.region};S=Object.assign(JSON.parse(JSON.stringify(D)),k);save();go()}else{b.dataset.arm=1;b.textContent="Click again to clear";setTimeout(()=>{b.textContent="Clear everything";delete b.dataset.arm},3000)}}
+ else if(d.act==="rescan")go();
+ else if(d.act==="tpl"){S.tpl=d.w;save();go()}
+ else if(d.act==="fill"){S.letter=letter();save();go()}
+ else if(d.act==="copy"){try{await navigator.clipboard.writeText(d.w==="letter"?S.letter:cvText());toast("Copied")}catch(er){toast("Copy isn’t available here. Select the text and copy it manually.")}}
+ else if(d.act==="dl"){const n=(S.p.name||"cv").trim().replace(/\s+/g,"-").toLowerCase();
+  try{if(d.w==="pdf")await save2(n+"-cv.pdf",mkPdf());else if(d.w==="docx")await save2(n+"-cv.docx",await mkDocx(model()));else if(d.w==="txt")await save2(n+"-cv.txt",cvText());else await save2(n+"-cover-letter.docx",await mkDocx(S.letter.split("\n").map(l=>["p",l||" "])))}catch(er){toast("Export failed: "+(er.message||er))}}
+ else if(d.act==="ai"){if(!AI)return;let r,tx;
+  if(d.w==="sum"){if(!S.summary.trim())return toast("Write a rough summary first");r=await ask("Improve this professional summary: clear, 40–60 words, no first-person pronouns, ATS friendly, fix grammar.",S.summary,b);if(r){S.summary=r;$("[data-s=summary]").value=r}}
+  else if(d.w==="tail"){if(!S.jd.trim()||!S.summary.trim())return toast("Add a summary and paste a job ad on the Job Match page first");r=await ask("Tailor this summary to the job ad using only facts already in the summary.","JOB AD:\n"+S.jd+"\n\nSUMMARY:\n"+S.summary,b);if(r){S.summary=r;$("[data-s=summary]").value=r}}
+  else if(d.w==="bul"){const j=S.exp[+d.i];if(!j.desc.trim())return toast("Write the job duties first");r=await ask("Rewrite as concise achievement-focused bullets starting with strong verbs, one per line, no bullet symbols. Do not add numbers or facts that aren’t in the text; add [metric?] where a figure would help.",j.desc,b);if(r){j.desc=r;$("#exp").innerHTML=lst("exp")}}
+  else if(d.w==="letter"){r=await ask("Write a concise one-page cover letter (about 250 words) using only the CV and job ad below. Keep [placeholders] for anything missing.","ROLE: "+S.co.role+"\nCOMPANY: "+S.co.company+"\nMANAGER: "+S.co.mgr+"\n\nJOB AD:\n"+S.jd+"\n\nCV:\n"+cvText(),b);if(r){S.letter=r;$("[data-s=letter]").value=r}}
+  upd()}});
+addEventListener("hashchange",go);go();
+</script>
+</body>
+</html>
