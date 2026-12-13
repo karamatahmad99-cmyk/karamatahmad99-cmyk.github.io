@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://YOURSITE/sitemap.xml
+Sitemap: https://karma.github.io/sitemap.xml
