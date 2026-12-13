@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://karma.github.io/sitemap.xml
+Sitemap: https://karamatahmad99-cmyk.github.io/sitemap.xml
