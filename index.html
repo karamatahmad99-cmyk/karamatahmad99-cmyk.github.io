@@ -76,6 +76,15 @@ button,input,select,textarea{border-radius:10px}button.pri{box-shadow:0 5px 14px
 @media(max-width:700px){header.top{gap:8px}nav{width:100%}main{padding:18px 14px 50px}.hero{border-radius:20px}.grid{gap:12px}.card{padding:18px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 
+
+.hero{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:36px;background-size:200% 200%;animation:brandGlow 14s ease infinite}
+.hero-copy{animation:enter .65s ease both}.hero-demo{position:relative;padding:20px;animation:enter .9s ease both}
+.demo-paper{background:#fff;color:#172554;border-radius:14px;padding:24px;box-shadow:0 25px 60px #0005;transform:rotate(-3deg);animation:floatCV 6s ease-in-out infinite}
+.demo-paper strong{font-size:20px}.demo-paper small{display:block;color:#64748b}.demo-line{height:7px;background:#e2e8f0;border-radius:8px;margin:12px 0}.demo-line.short{width:65%}.demo-score{position:relative;margin:-18px -12px 0 auto;width:max-content;background:#ecfdf5;color:#065f46;border-radius:12px;padding:12px 18px;box-shadow:0 8px 30px #0003;font-weight:800}.demo-score small{display:block;font-weight:500}
+@keyframes brandGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes floatCV{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+.business-section{margin:48px 0}.business-section h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;margin-bottom:18px}.step-number{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--pur);font-weight:800;margin-bottom:12px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:10px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--mute)}.reveal-pending{opacity:0;transform:translateY(16px)}.reveal-ready{opacity:1;transform:none;transition:opacity .55s,transform .55s}.card.bundle-card{border:2px solid var(--pur)}.bundle-tag{display:inline-block;background:var(--soft);color:var(--pur);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}footer{padding:28px!important;border-top:1px solid var(--line);color:var(--mute)}footer a{color:var(--pur)}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-demo{max-width:340px;width:100%;margin:auto}}@media(prefers-reduced-motion:reduce){.hero,.hero-copy,.hero-demo,.demo-paper{animation:none}.reveal-pending{opacity:1;transform:none}.reveal-ready{transition:none}}
+
 </style>
 </head>
 <body>
@@ -255,7 +264,17 @@ const checkoutEnabled = false;
 NAV.push(["pricing","Pricing"]);
 pages.pricing = () => '<h1>GlobalCV Pro pricing</h1><p class="note">Planned one-time prices in USD. Paid access is not available yet; existing tools remain free during testing.</p><div class="grid">'+paymentPlans.map(([key,name,price,slug])=>'<div class="card"><h3>'+name+'</h3><div class="big">USD '+price+'</div><p>One-time payment</p>'+(checkoutEnabled?'<a href="https://alphaking4.gumroad.com/l/'+slug+'" target="_blank" rel="noopener noreferrer">Buy securely</a>':'<button disabled>Coming soon</button>')+'</div>').join('')+'</div>';
 
+
+const originalHome = pages.home;
+pages.home = () => originalHome().replace('<section class=hero>','<section class=hero><div class=hero-copy>').replace('</section>','</div><div class=hero-demo aria-hidden="true"><div class=demo-paper><strong>Alex Morgan</strong><small>Project Coordinator · Sample CV</small><hr><b>Professional summary</b><div class=demo-line></div><div class="demo-line short"></div><b>Experience</b><div class=demo-line></div><div class=demo-line></div><b>Skills</b><div class="demo-line short"></div></div><div class=demo-score>86 / 100<small>Illustrative ATS score</small></div></div></section>')+
+'<section class=business-section><h2>From first draft to application-ready</h2><div class=grid><div class=card><span class=step-number>01</span><h3>Create or upload</h3><p>Start fresh or import a readable PDF or Word CV.</p></div><div class=card><span class=step-number>02</span><h3>Review and refine</h3><p>Check estimated ATS compatibility and tailor your details.</p></div><div class=card><span class=step-number>03</span><h3>Export and apply</h3><p>Download your CV in a recruiter-friendly format.</p></div></div></section><section class="business-section faq"><h2>Frequently asked questions</h2><details><summary>Is my CV private?</summary><p>CV editing and scanning run in your browser. Your details are stored locally on your device.</p></details><details><summary>Does the ATS score guarantee an interview?</summary><p>No. It is a rule-based estimate, not an employer ATS result.</p></details><details><summary>How much does it cost?</summary><p>Tools remain free during payment integration testing. Planned one-time prices are listed on the Pricing page.</p></details></section>';
+const originalPricing=pages.pricing;
+pages.pricing=()=>originalPricing().replace('<div class="card"><h3>Download and ATS Bundle','<div class="card bundle-card"><span class=bundle-tag>Bundle savings</span><h3>Download and ATS Bundle');
+function animateCards(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.remove("reveal-pending");entry.target.classList.add("reveal-ready");observer.unobserve(entry.target)}}},{threshold:.08});document.querySelectorAll("#app .card").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("reveal-pending");observer.observe(el)}})}
+addEventListener("hashchange",()=>requestAnimationFrame(animateCards));
+
 addEventListener("hashchange",go);go();
+requestAnimationFrame(animateCards);
 </script>
 </body>
 </html>
