@@ -57,6 +57,25 @@ ul.l{margin:6px 0;padding-left:20px}ul.l li{margin:3px 0}
 .t-min{font-weight:300}.t-min h1{font-weight:300;font-size:30px}.t-min h2{color:#666;font-weight:700;font-size:12px;letter-spacing:.06em;margin-top:20px}
 .t-gcc h2{background:#e8ebf5;color:#1c2a63;padding:3px 8px}
 @media(max-width:560px){.cv{padding:24px 18px}.t-mod h1,.t-mod .tt,.t-mod .ct{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}.t-mod h1{margin-top:-24px;padding-top:22px}}
+
+/* Premium visual refresh */
+:root{--bg:#f8fafc;--card:#fff;--soft:#eef2ff;--ink:#14213b;--mute:#52617a;--navy:#172554;--pur:#6545d8;--line:#e2e8f0;--btn:#4f46e5;--btnink:#fff}
+header.top{padding:18px clamp(16px,4vw,64px);box-shadow:0 4px 24px #1725540a;flex-wrap:wrap}
+.logo{font-size:23px;letter-spacing:-1px}nav{max-width:100%}
+main{max-width:1280px;padding-top:36px}
+.hero{max-width:none;position:relative;overflow:hidden;padding:clamp(30px,6vw,80px);border-radius:28px;background:linear-gradient(125deg,#111c45,#352479 65%,#5146bc);color:white;margin-bottom:32px;box-shadow:0 24px 55px #312e8130}
+.hero h1{color:white;font-size:clamp(36px,5.4vw,72px);max-width:850px;letter-spacing:-.045em}
+.hero p{color:#e0e7ff;max-width:680px;font-size:18px}
+.hero .pri{background:white;color:#312e81}.hero button:not(.pri){background:transparent;color:white;border:1px solid #ffffff70}
+.hero button{padding:14px 22px;border-radius:12px;margin:5px 5px 0 0}
+.hero .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c7d2fe}
+.grid{gap:20px}.card{border-radius:18px;padding:24px;box-shadow:0 8px 28px #17255408;transition:transform .18s,box-shadow .18s}
+.card[data-go]:hover{transform:translateY(-4px);box-shadow:0 16px 32px #17255416;border-color:#a5b4fc}
+.card h3{font-size:19px}.card .big{letter-spacing:-.04em}
+button,input,select,textarea{border-radius:10px}button.pri{box-shadow:0 5px 14px #4f46e525}
+@media(max-width:700px){header.top{gap:8px}nav{width:100%}main{padding:18px 14px 50px}.hero{border-radius:20px}.grid{gap:12px}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -167,7 +186,7 @@ const DISC=`<p class=note><b>Estimate only.</b> This score is our own rule-based
 function lst(k){const f=k==="exp"?[["role","Job title"],["org","Company"],["dates","Dates"]]:[["role","Degree or course"],["org","School"],["dates","Dates"]];
  return S[k].map((it,i)=>`<div class=item><button class=rm data-act=rm data-k=${k} data-i=${i}>Remove</button>`+f.map(([x,l])=>`<label>${l}</label><input data-l=${k} data-i=${i} data-f=${x} value="${E(it[x])}">`).join("")+(k==="exp"?`<label>What you did (one line per bullet)</label><textarea rows=4 data-l=exp data-i=${i} data-f=desc>${E(it.desc)}</textarea><button class=aib data-act=ai data-w=bul data-i=${i}>Rewrite as achievements</button>`:"")+`</div>`).join("")}
 const pages={
-home:()=>`<section class=hero><h1>A free CV builder for international job markets.</h1><p>Upload your CV or start fresh, check how ATS-friendly it is, match it to a job ad and download a clean PDF or Word file. No account, no payment, and your CV is processed in your browser.</p><p><button class=pri data-go=upload>Upload my CV</button> <button data-go=builder>Start from scratch</button></p></section>
+home:()=>`<section class=hero><p class=eyebrow>GlobalCV Pro · Career toolkit</p><h1>Build a CV for your next big opportunity.</h1><p>Create a professional CV, check its estimated ATS compatibility and tailor it for international job markets. Your CV stays in your browser. Tools are free during our payment integration preview.</p><p><button class=pri data-go=upload>Upload my CV</button> <button data-go=builder>Start from scratch</button> <button data-go=pricing>Explore pricing</button></p></section><h2>Your career toolkit</h2>
 <div class=grid>${[["Upload and extract","Read text from a PDF or DOCX, then correct every field.","upload"],["ATS scanner","Estimated 0–100 score with issues and fixes.","ats"],["Job match","Compare your CV with a pasted job ad.","match"],["Six templates","Clean, single-column layouts for recruiters.","templates"],["Cover letters","Fill-in letter built only from your details.","letter"],["PDF and Word export","Real text files that ATS software can read.","download"]].map(c=>`<div class=card data-go=${c[2]}><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")}</div>
 <p class=note><b>What is and isn’t automatic.</b> Scanning, matching and templates run locally with simple rules. The “improve with Claude” buttons appear only when your Claude connection is available; they never invent facts, and you should review every change.</p>
 <h2>Regional CV conventions</h2><div class=grid>${Object.values(R).map(r=>`<div class=card><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("")}</div>`,
