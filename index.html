@@ -234,11 +234,7 @@ const paymentPlans = [
 ];
 const checkoutEnabled = false;
 NAV.push(["pricing","Pricing"]);
-pages.pricing = () => '<h1>GlobalCV Pro pricing</h1><p class="note">Planned one-time prices in USD. Paid access is not available yet; existing tools remain free during testing.</p><div class="grid">'+paymentPlans.map(([key,name,price,slug])=>'<div class="card"><h3>'+name+'</h3><div class="big">
-</script>
-</body>
-</html>
-+price+'</div><p>One-time payment</p>'+(checkoutEnabled?'<a href="https://alphaking4.gumroad.com/l/'+slug+'" target="_blank" rel="noopener noreferrer">Buy securely</a>':'<button disabled>Coming soon</button>')+'</div>').join('')+'</div>';
+pages.pricing = () => '<h1>GlobalCV Pro pricing</h1><p class="note">Planned one-time prices in USD. Paid access is not available yet; existing tools remain free during testing.</p><div class="grid">'+paymentPlans.map(([key,name,price,slug])=>'<div class="card"><h3>'+name+'</h3><div class="big">USD '+price+'</div><p>One-time payment</p>'+(checkoutEnabled?'<a href="https://alphaking4.gumroad.com/l/'+slug+'" target="_blank" rel="noopener noreferrer">Buy securely</a>':'<button disabled>Coming soon</button>')+'</div>').join('')+'</div>';
 
 addEventListener("hashchange",go);go();
 </script>
