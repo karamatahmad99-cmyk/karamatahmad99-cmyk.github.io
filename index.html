@@ -222,6 +222,24 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-go],
   else if(d.w==="bul"){const j=S.exp[+d.i];if(!j.desc.trim())return toast("Write the job duties first");r=await ask("Rewrite as concise achievement-focused bullets starting with strong verbs, one per line, no bullet symbols. Do not add numbers or facts that aren’t in the text; add [metric?] where a figure would help.",j.desc,b);if(r){j.desc=r;$("#exp").innerHTML=lst("exp")}}
   else if(d.w==="letter"){r=await ask("Write a concise one-page cover letter (about 250 words) using only the CV and job ad below. Keep [placeholders] for anything missing.","ROLE: "+S.co.role+"\nCOMPANY: "+S.co.company+"\nMANAGER: "+S.co.mgr+"\n\nJOB AD:\n"+S.jd+"\n\nCV:\n"+cvText(),b);if(r){S.letter=r;$("[data-s=letter]").value=r}}
   upd()}});
+
+// Payment integration preview. Checkout remains disabled until delivery is tested.
+const paymentPlans = [
+["upload","CV Upload","1.00","jqqolx"],
+["builder","CV Builder","1.00","sxmbwp"],
+["templates","CV Templates","1.00","rlpzm"],
+["ats","ATS Checker","1.00","xofwkn"],
+["download","PDF and Word Download","1.99","yyymqo"],
+["bundle","Download and ATS Bundle","2.29","rdgdea"]
+];
+const checkoutEnabled = false;
+NAV.push(["pricing","Pricing"]);
+pages.pricing = () => '<h1>GlobalCV Pro pricing</h1><p class="note">Planned one-time prices in USD. Paid access is not available yet; existing tools remain free during testing.</p><div class="grid">'+paymentPlans.map(([key,name,price,slug])=>'<div class="card"><h3>'+name+'</h3><div class="big">
+</script>
+</body>
+</html>
++price+'</div><p>One-time payment</p>'+(checkoutEnabled?'<a href="https://alphaking4.gumroad.com/l/'+slug+'" target="_blank" rel="noopener noreferrer">Buy securely</a>':'<button disabled>Coming soon</button>')+'</div>').join('')+'</div>';
+
 addEventListener("hashchange",go);go();
 </script>
 </body>
